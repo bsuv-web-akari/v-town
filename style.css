@@ -790,3 +790,14 @@ body{overflow-x:hidden}
 /* about: larger photo, aligned */
 #about .wrap.two{grid-template-columns:1.25fr 1fr;align-items:center}
 #about .map{width:100%;aspect-ratio:4/3;object-fit:cover}
+
+/* contact form (corporate booking) */
+#contact .ct-lead{max-width:640px;margin:18px auto 0;color:#666;line-height:1.9}
+.ct-form{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;max-width:960px;margin:50px auto 0}
+.ct-form .full{grid-column:1/-1}
+.ct-form input:not([type=checkbox]),.ct-form select,.ct-form textarea{width:100%;padding:16px 18px;border:1px solid #d9d2c5;background:#fff;font:inherit;font-size:15px;color:var(--ink);border-radius:0}
+.ct-form input:focus,.ct-form select:focus,.ct-form textarea:focus{outline:none;border-color:#c9a96e}
+.ct-btns{display:flex;justify-content:flex-end;gap:14px}
+.ct-btns .btn{min-width:150px;padding:14px 28px;cursor:pointer}
+.ct-btns .btn.ghost{background:transparent;border:1px solid #c9a96e;color:#a88a52}
+@media(max-width:760px){.ct-form{grid-template-columns:1fr}}
