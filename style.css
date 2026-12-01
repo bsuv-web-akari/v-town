@@ -69,12 +69,7 @@ img {
 .logo img {
     height: 40px;
     width: auto;
-    filter: brightness(0) invert(1);
     transition: .4s
-}
-
-#hd.on .logo img {
-    filter: none
 }
 
 nav {
