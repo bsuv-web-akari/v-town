@@ -807,3 +807,17 @@ body{overflow-x:hidden}
 .cap input{max-width:260px}
 .cap canvas{cursor:pointer;border:1px solid #d9d2c5}
 .cap span{font-size:13px;color:#999}
+
+/* booking form v2 */
+.ct-form .fl{font-size:14px;font-weight:500;color:var(--ink);margin:0 0 8px;letter-spacing:.05em}
+.ct-form .fg input:not([type=checkbox]):not([type=radio]){border:0;border-bottom:3px solid #3a3a3a;background:#fff}
+.ct-form .fg textarea{border:0;border-bottom:3px solid #3a3a3a}
+.ct-form .opts{display:flex;flex-direction:column;gap:10px}
+.ct-form .opts label{display:flex;align-items:center;gap:10px;font-size:15px;cursor:pointer}
+.ct-form .opts input{width:20px;height:20px;accent-color:#a88a52;margin:0}
+.ct-form .fg2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.ct-form .pv{font-size:13px;color:#888;font-style:italic;line-height:1.8}
+
+#contact .ct-form{display:grid !important}
+.cap canvas{display:block;width:120px;height:48px;flex:0 0 120px}
+.ct-btns .btn{display:inline-block}
