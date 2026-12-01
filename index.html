@@ -9,7 +9,7 @@
     <meta name="description" content="唯謙V-TOWN — 唯謙建設新北旗艦級廠辦。耐震標章、銀級綠建築、銅級智慧建築，1、9樓挑高5.8–6.9米、6個40呎貨櫃卸貨車位、361個汽車位。">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=20261201b">
 </head>
 
 <body>
@@ -150,26 +150,17 @@
                 <p class="ct-lead">感謝您對唯謙 V-TOWN 的關注。企業租售、預約參觀廠辦，請填妥下列資料，專人將儘快與您聯繫。</p>
             </div>
             <form class="rv ct-form" id="f">
-                <input name="company" placeholder="公司名稱 *" required>
-                <input name="name" placeholder="聯絡人 *" required>
-                <input name="phone" type="tel" placeholder="聯絡電話 *" required>
-                <input name="email" type="email" placeholder="E-mail *" required>
-                <select name="need">
-                    <option>預約參觀</option>
-                    <option>租賃洽詢</option>
-                    <option>購置洽詢</option>
-                    <option>索取資料</option>
-                </select>
-                <select name="size">
-                    <option value="">需求坪數</option>
-                    <option>100 坪以下</option>
-                    <option>100–300 坪</option>
-                    <option>300–600 坪</option>
-                    <option>600 坪以上</option>
-                </select>
-                <input name="industry" placeholder="產業類別（例：電子、物流、研發）" class="full">
-                <textarea name="msg" rows="5" placeholder="留言內容" class="full"></textarea>
+                <div class="fg"><p class="fl">預約姓名 *</p><input name="name" required></div>
+                <div class="fg"><p class="fl">公司名稱</p><input name="company"></div>
+                <div class="fg"><p class="fl">聯絡電話 *</p><input name="phone" type="tel" required></div>
+                <div class="fg"><p class="fl">Email</p><input name="email" type="email"></div>
+                <div class="fg"><p class="fl">貴司是要租賃／購買？</p><div class="opts"><label><input type="checkbox" name="need" value="租賃"> 租賃</label><label><input type="checkbox" name="need" value="購買"> 購買</label></div></div>
+                <div class="fg"><p class="fl">產業類別</p><input name="industry" placeholder="例：電子、物流、研發"></div>
+                <div class="fg"><p class="fl">需要多少坪數？</p><div class="opts"><label><input type="radio" name="size" value="500坪以下"> 500坪以下</label><label><input type="radio" name="size" value="500~3000坪"> 500~3000坪</label><label><input type="radio" name="size" value="3000坪以上"> 3000坪以上</label></div></div>
+                <div class="fg2"><div class="fg"><p class="fl">汽車停車格需求</p><div class="opts"><label><input type="radio" name="car" value="10格以下"> 10格以下</label><label><input type="radio" name="car" value="10~30格"> 10~30格</label><label><input type="radio" name="car" value="30格以上"> 30格以上</label></div></div><div class="fg"><p class="fl">機車停車格需求</p><div class="opts"><label><input type="radio" name="moto" value="10格以下"> 10格以下</label><label><input type="radio" name="moto" value="10~30格"> 10~30格</label><label><input type="radio" name="moto" value="30格以上"> 30格以上</label></div></div></div>
+                <div class="fg full"><p class="fl">其他特殊需求</p><textarea name="msg" rows="4"></textarea></div>
                 <div class="cap full"><input name="_cap" id="capIn" placeholder="驗證碼 *" required autocomplete="off" inputmode="numeric"><canvas id="capC" width="120" height="48" title="看不清楚？點一下換一組"></canvas><span>※請輸入右側數字，點圖可更換</span></div>
+                <p class="pv full">你所登錄的個人資料將做為以下用途：<br>(一)本網站所載之相關事項通知　(二)客戶管理與服務<br>(三)本公司行銷業務之推廣　本案實際內容以現場公布為準</p>
                 <label class="chk full"><input type="checkbox" required> 我同意個人資料使用</label>
                 <div class="ct-btns full"><button type="reset" class="btn ghost">重填</button><button class="btn">確定送出</button></div>
                 <p class="ok full" hidden>感謝您的留言。</p>
@@ -188,7 +179,7 @@
         </div>
         <p class="copy">© V-Chance Construction Co. All Rights Reserved.</p>
     </footer>
-    <script src="main.js"></script>
+    <script src="main.js?v=20261201b"></script>
     <script>
     (() => {
         const s = document.querySelectorAll(".hero .slide");
