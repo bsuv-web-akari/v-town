@@ -143,24 +143,35 @@
         </div>
     </section>
     <section id="contact" class="sec">
-        <div class="wrap two">
-            <div class="rv">
+        <div class="wrap">
+            <div class="rv center">
                 <p class="en">CONTACT</p>
-                <h2>聯絡我們</h2>
-                                <p>如欲了解租售或預約參觀，請填寫表單或來信。</p>
-                <p class="small">本案實際內容以現場公布為準。</p>
+                <h2>預約賞廠</h2>
+                <p class="ct-lead">感謝您對唯謙 V-TOWN 的關注。企業租售、預約參觀廠辦，請填妥下列資料，專人將儘快與您聯繫。</p>
             </div>
-            <form class="rv" id="f"><input name="name" placeholder="姓名 *" required><input name="phone" type="tel" placeholder="電話 *" required><input name="email" type="email" placeholder="Email">
+            <form class="rv ct-form" id="f">
+                <input name="company" placeholder="公司名稱 *" required>
+                <input name="name" placeholder="聯絡人 *" required>
+                <input name="phone" type="tel" placeholder="聯絡電話 *" required>
+                <input name="email" type="email" placeholder="E-mail *" required>
                 <select name="need">
                     <option>預約參觀</option>
+                    <option>租賃洽詢</option>
+                    <option>購置洽詢</option>
                     <option>索取資料</option>
-                    <option>其他洽詢</option>
-                </select><textarea name="msg" rows="3" placeholder="留言"></textarea>
-                <label class="chk"><input type="checkbox" required> 我同意個人資料使用
-                    <!-- TODO: 隱私權政策連結 --></label><button class="btn">送出</button>
-                <p class="ok" hidden>感謝您的留言。
-                    <!-- TODO: 表單尚未串接後端 -->
-                </p>
+                </select>
+                <select name="size">
+                    <option value="">需求坪數</option>
+                    <option>100 坪以下</option>
+                    <option>100–300 坪</option>
+                    <option>300–600 坪</option>
+                    <option>600 坪以上</option>
+                </select>
+                <input name="industry" placeholder="產業類別（例：電子、物流、研發）" class="full">
+                <textarea name="msg" rows="5" placeholder="留言內容" class="full"></textarea>
+                <label class="chk full"><input type="checkbox" required> 我同意個人資料使用</label>
+                <div class="ct-btns full"><button type="reset" class="btn ghost">重填</button><button class="btn">確定送出</button></div>
+                <p class="ok full" hidden>感謝您的留言。</p>
             </form>
         </div>
     </section>
