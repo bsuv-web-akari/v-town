@@ -801,3 +801,9 @@ body{overflow-x:hidden}
 .ct-btns .btn{min-width:150px;padding:14px 28px;cursor:pointer}
 .ct-btns .btn.ghost{background:transparent;border:1px solid #c9a96e;color:#a88a52}
 @media(max-width:760px){.ct-form{grid-template-columns:1fr}}
+
+/* captcha */
+.cap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.cap input{max-width:260px}
+.cap canvas{cursor:pointer;border:1px solid #d9d2c5}
+.cap span{font-size:13px;color:#999}
