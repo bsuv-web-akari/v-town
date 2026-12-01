@@ -774,3 +774,13 @@ footer .ft.has-map a {
 .band-txt.in{opacity:1;transform:none}
 .rv.in{opacity:1;transform:none}
 body{overflow-x:hidden}
+
+/* spec table (2 columns) */
+.proj2{margin:50px auto 60px;max-width:1100px}
+.proj2>img{width:100%;height:420px;object-fit:cover;display:block;margin-bottom:40px}
+.proj2 h3{display:inline-block;font-family:'Noto Serif TC',serif;font-size:26px;padding:14px 28px;margin-bottom:24px;background:linear-gradient(90deg,rgba(201,169,110,.25),transparent);color:#fff}
+.spec2{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
+.spec2>div{display:flex;gap:24px;padding:18px 20px;border-bottom:1px solid rgba(255,255,255,.12)}
+.spec2 span{flex:0 0 96px;color:#c9a96e;font-size:15px}
+.spec2 b{font-weight:400;color:#eee;font-size:15px}
+@media(max-width:760px){.spec2{grid-template-columns:1fr}.proj2>img{height:240px}}
