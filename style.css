@@ -748,6 +748,7 @@ footer .ft.has-map a {
     }
 }
 /* logo: icon keeps blue, text white */
-.logo{position:relative;display:inline-block}
-.logo img{clip-path:inset(0 78.5% 0 0)}
-.logo::after{content:"";position:absolute;inset:0;background:url("https://static.wixstatic.com/media/89956f_51230efea54f45ec922085858ccb2a31~mv2.png/v1/fill/w_550,h_100,al_c,q_90/logo.png") left center/contain no-repeat;filter:brightness(0) invert(1);clip-path:inset(0 0 0 21.5%);pointer-events:none}
+.logo{position:relative;display:inline-block;line-height:0}
+.logo .lg-ic{clip-path:inset(0 79% 0 0)}
+.logo .lg-tx{position:absolute;left:0;top:0;clip-path:inset(0 0 0 21%);filter:brightness(0) invert(1)}
+#hd.on .logo .lg-tx{filter:none}
