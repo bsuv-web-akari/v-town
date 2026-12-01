@@ -784,3 +784,9 @@ body{overflow-x:hidden}
 .spec2 span{flex:0 0 96px;color:#c9a96e;font-size:15px}
 .spec2 b{font-weight:400;color:#eee;font-size:15px}
 @media(max-width:760px){.spec2{grid-template-columns:1fr}.proj2>img{height:240px}}
+
+/* fix: reveal end state must override direction offsets */
+.wrap.two>.rv.in,.rv.center.in,.proj.rv.in,.proj2.rv.in,.cards.rv.in,.gal.rv.in{opacity:1;transform:none}
+/* about: larger photo, aligned */
+#about .wrap.two{grid-template-columns:1.25fr 1fr;align-items:center}
+#about .map{width:100%;aspect-ratio:4/3;object-fit:cover}
