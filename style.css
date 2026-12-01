@@ -752,3 +752,8 @@ footer .ft.has-map a {
 .logo .lg-ic{clip-path:inset(0 79% 0 0)}
 .logo .lg-tx{position:absolute;left:0;top:0;clip-path:inset(0 0 0 21%);filter:brightness(0) invert(1)}
 #hd.on .logo .lg-tx{filter:none}
+
+/* transport map full width */
+#location .wrap.two{display:block}
+#location .wrap.two>.rv{max-width:none}
+#location .map{width:100%;height:auto;margin-top:36px}
