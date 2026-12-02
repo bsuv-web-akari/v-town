@@ -11,6 +11,30 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
     <link rel="preload" as="image" href="images/dji0022.webp" type="image/webp">
     <link rel="stylesheet" href="style.css?v=20261202d">
+    <style>
+        #f .fl, #f .vt-phone-label { display: block; }
+        #f .vt-phone-label { margin: .55rem 0 .3rem; }
+        #f .vt-phone-group { min-width: 0; border: 0; }
+        #f .vt-landline-row { display: flex; align-items: flex-start; gap: .375rem; }
+        #f .vt-landline-row > .vt-control { flex: 1 1 0; min-width: 0; }
+        #f .vt-landline-row > .vt-control:last-child { flex: 0 0 6.25rem; }
+        #f .vt-extension-label { line-height: 3rem; }
+        #f .vt-control { min-width: 0; background: #fff; border: 1px solid #d9d2c5; }
+        #f .cap .vt-control { flex: 1 1 10rem; max-width: 100%; }
+        #f .vt-control > input {
+            width: 100%; min-width: 0; max-width: none; box-sizing: border-box;
+            border: 0; padding: .65rem .5rem; font-size: 1rem;
+        }
+        #f .vt-control:focus-within { outline: 2px solid #a88a52; }
+        #f .vt-control.vt-invalid { border-color: #a32121; }
+        #f .vt-control input::placeholder { color: #a32121; opacity: 1; }
+        #f .vt-field-feedback {
+            margin: 0; padding: 0 .5rem; color: #a32121;
+            font-size: .875rem; line-height: 1.45; overflow-wrap: break-word;
+        }
+        #f .vt-field-feedback:not(:empty) { padding-bottom: .5rem; }
+        #f .vt-field-feedback.vt-valid { color: #21613b; }
+    </style>
 </head>
 
 <body>
@@ -167,16 +191,45 @@
             </div>
             <form class="rv ct-form" id="f">
                 <div class="fg">
-                    <p class="fl">預約姓名 *</p><input name="name" required>
+                    <label class="fl" for="vt-name">預約姓名 *</label>
+                    <div class="vt-control">
+                        <input id="vt-name" name="name" required autocomplete="name" aria-describedby="vt-feedback-name">
+                        <p id="vt-feedback-name" class="vt-field-feedback" aria-live="polite"></p>
+                    </div>
                 </div>
                 <div class="fg">
                     <p class="fl">公司名稱</p><input name="company">
                 </div>
+                <fieldset class="fg full vt-phone-group">
+                    <legend class="fl">聯絡電話（手機或市話至少填一項）</legend>
+                    <label class="vt-phone-label" for="vt-mobile">手機</label>
+                    <div class="vt-control">
+                        <input id="vt-mobile" name="phone" type="tel" placeholder="例如 0912345678"
+                            autocomplete="tel-national" aria-describedby="vt-feedback-phone">
+                        <p id="vt-feedback-phone" class="vt-field-feedback" aria-live="polite"></p>
+                    </div>
+                    <label class="vt-phone-label" for="vt-landline">市話（含區碼）</label>
+                    <div class="vt-landline-row">
+                        <div class="vt-control">
+                            <input id="vt-landline" name="landline" type="tel" placeholder="例如 02-22773277"
+                                aria-describedby="vt-feedback-landline">
+                            <p id="vt-feedback-landline" class="vt-field-feedback" aria-live="polite"></p>
+                        </div>
+                        <label class="vt-extension-label" for="vt-extension" aria-hidden="true">#</label>
+                        <div class="vt-control">
+                            <input id="vt-extension" name="extension" type="text" inputmode="numeric"
+                                placeholder="分機" aria-label="分機（選填）" aria-describedby="vt-feedback-extension">
+                            <p id="vt-feedback-extension" class="vt-field-feedback" aria-live="polite"></p>
+                        </div>
+                    </div>
+                </fieldset>
                 <div class="fg">
-                    <p class="fl">聯絡電話 *</p><input name="phone" type="tel" required>
-                </div>
-                <div class="fg">
-                    <p class="fl">Email</p><input name="email" type="email">
+                    <label class="fl" for="vt-email">Email</label>
+                    <div class="vt-control">
+                        <input id="vt-email" name="email" type="email" autocomplete="email"
+                            placeholder="例如 name@example.com" aria-describedby="vt-feedback-email">
+                        <p id="vt-feedback-email" class="vt-field-feedback" aria-live="polite"></p>
+                    </div>
                 </div>
                 <div class="fg">
                     <p class="fl">貴司是要租賃／購買？</p>
@@ -202,11 +255,21 @@
                 <div class="fg full">
                     <p class="fl">其他特殊需求</p><textarea name="msg" rows="4"></textarea>
                 </div>
-                <div class="cap full"><input name="_cap" id="capIn" placeholder="驗證碼 *" required autocomplete="off" inputmode="numeric"><canvas id="capC" width="120" height="48" title="看不清楚？點一下換一組"></canvas><span>※請輸入右側數字，點圖可更換</span></div>
+                <div class="cap full">
+                    <div class="vt-control">
+                        <input name="_cap" id="capIn" placeholder="驗證碼 *" required autocomplete="off"
+                            inputmode="numeric" aria-label="驗證碼" aria-describedby="vt-captcha-hint vt-feedback-captcha">
+                        <p id="vt-feedback-captcha" class="vt-field-feedback" aria-live="polite"></p>
+                    </div>
+                    <canvas id="capC" width="120" height="48" title="看不清楚？點一下換一組"></canvas>
+                    <span id="vt-captcha-hint">※請輸入圖中的數字，點圖可更換</span>
+                </div>
                 <p class="pv full">你所登錄的個人資料將做為以下用途：<br>(一)本網站所載之相關事項通知　(二)客戶管理與服務　(三)本公司行銷業務之推廣　本案實際內容以現場公布為準</p>
-                <label class="chk full"><input type="checkbox" required> 我同意個人資料使用</label>
-                <div class="ct-btns full"><button type="reset" class="btn ghost">重填</button><button class="btn">確定送出</button></div>
-                <p class="ok full" hidden>感謝您的留言。</p>
+                <label class="chk full"><input type="checkbox" required aria-describedby="vt-feedback-consent"> 我同意個人資料使用</label>
+                <p id="vt-feedback-consent" class="vt-field-feedback full" aria-live="polite" hidden></p>
+                <input type="text" name="_honey" autocomplete="off" tabindex="-1" style="display:none">
+                <div class="ct-btns full"><button type="reset" class="btn ghost">重填</button><button type="submit" class="btn">確定送出</button></div>
+                <p class="ok full" role="status" hidden>感謝您的留言。</p>
             </form>
         </div>
     </section>
@@ -225,7 +288,7 @@
         </div>
         <p class="copy"><span>© V-Chance Construction Co.</span> <span>All Rights Reserved.</span></p>
     </footer>
-    <script src="main.js?v=20261201c"></script>
+    <script src="main.js?v=20261202e"></script>
     <script>
     (() => {
         const s = [...document.querySelectorAll(".hero .slide")];

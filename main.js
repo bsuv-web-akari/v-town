@@ -6,68 +6,16 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('.rv,.band-txt').forEach(el=>io.observe(el));
 
 const contactForm = document.getElementById('f');
-const phoneField = contactForm.elements.namedItem('phone');
 const nameField = contactForm.elements.namedItem('name');
-const emailField = contactForm.elements.namedItem('email');
-const captchaField = document.getElementById('capIn');
-const capC = document.getElementById('capC');
-const submitButton = contactForm.querySelector('button[type="submit"], button:not([type])');
-const statusMessage = contactForm.querySelector('.ok');
-
-if (!contactForm.elements.namedItem('_honey')) {
-    const honeypotField = document.createElement('input');
-    honeypotField.type = 'text';
-    honeypotField.name = '_honey';
-    honeypotField.autocomplete = 'off';
-    honeypotField.tabIndex = -1;
-    honeypotField.style.display = 'none';
-    contactForm.append(honeypotField);
-}
-
-const phoneGroup = phoneField.closest('.fg');
-phoneGroup.classList.add('full');
-phoneGroup.querySelector('.fl').textContent = '聯絡電話（手機或市話至少填一項）';
-phoneField.required = false;
-phoneField.placeholder = '例如 0912345678';
-phoneField.autocomplete = 'tel-national';
-phoneField.insertAdjacentHTML('beforebegin', '<label class="vt-phone-label" for="vt-mobile">手機</label>');
-phoneField.id = 'vt-mobile';
-phoneGroup.insertAdjacentHTML('beforeend', `
-    <label class="vt-phone-label" for="vt-landline">市話（含區碼）</label>
-    <div class="vt-landline-row">
-        <input id="vt-landline" name="landline" type="tel" placeholder="例如 02-22773277">
-        <label class="vt-extension-label" for="vt-extension" aria-label="分機（選填）">#</label>
-        <input id="vt-extension" name="extension" type="text" inputmode="numeric"
-            placeholder="分機" aria-label="分機（選填）">
-    </div>`);
+const phoneField = contactForm.elements.namedItem('phone');
 const landlineField = contactForm.elements.namedItem('landline');
 const extensionField = contactForm.elements.namedItem('extension');
+const emailField = contactForm.elements.namedItem('email');
+const captchaField = document.getElementById('capIn');
 const consentField = contactForm.querySelector('.chk input[required]');
-emailField.placeholder = '例如 name@example.com';
-nameField.setAttribute('aria-label', '預約姓名');
-emailField.setAttribute('aria-label', 'Email');
-captchaField.setAttribute('aria-label', '驗證碼');
-
-const formStyles = document.createElement('style');
-formStyles.textContent = `
-    #f .vt-phone-label { display: block; margin: .55rem 0 .3rem; }
-    #f .vt-landline-row { display: flex; align-items: flex-start; gap: .375rem; }
-    #f .vt-landline-row > .vt-control { flex: 1 1 0; min-width: 0; }
-    #f .vt-landline-row > .vt-control:last-child { flex: 0 0 6.25rem; }
-    #f .vt-extension-label { line-height: 3rem; }
-    #f .vt-control { min-width: 0; background: #fff; border: 1px solid #d9d2c5; }
-    #f .cap .vt-control { flex: 1 1 10rem; max-width: 100%; }
-    #f .vt-control > input { width: 100%; min-width: 0; max-width: none; box-sizing: border-box;
-        border: 0; padding: .65rem .5rem; font-size: 1rem; }
-    #f .vt-control:focus-within { outline: 2px solid #a88a52; }
-    #f .vt-control.vt-invalid { border-color: #a32121; }
-    #f .vt-control input::placeholder { color: #a32121; opacity: 1; }
-    #f .vt-field-feedback { margin: 0; padding: 0 .5rem; color: #a32121;
-        font-size: .875rem; line-height: 1.45; overflow-wrap: break-word; }
-    #f .vt-field-feedback:not(:empty) { padding-bottom: .5rem; }
-    #f .vt-field-feedback.vt-valid { color: #21613b; }
-`;
-document.head.append(formStyles);
+const capC = document.getElementById('capC');
+const submitButton = contactForm.querySelector('button[type="submit"]');
+const statusMessage = contactForm.querySelector('.ok');
 
 const CAPTCHA_TTL_MS = 3 * 60 * 1000;
 const CAPTCHA_EXPIRED = '驗證碼已過期，請輸入新的一組';
@@ -115,26 +63,17 @@ const fieldRules = new Map([
     [consentField, { check: () => consentField.checked ? '' : '請勾選同意個人資料使用' }]
 ]);
 
-const fieldFeedback = new Map();
+const fieldFeedback = new Map([
+    [nameField, document.getElementById('vt-feedback-name')],
+    [phoneField, document.getElementById('vt-feedback-phone')],
+    [landlineField, document.getElementById('vt-feedback-landline')],
+    [extensionField, document.getElementById('vt-feedback-extension')],
+    [emailField, document.getElementById('vt-feedback-email')],
+    [captchaField, document.getElementById('vt-feedback-captcha')],
+    [consentField, document.getElementById('vt-feedback-consent')]
+]);
 const pendingFieldChecks = new Map();
 for (const [field, rule] of fieldRules) {
-    const feedback = document.createElement('p');
-    feedback.id = 'vt-feedback-' + (field.id || field.name || 'consent');
-    feedback.className = 'vt-field-feedback';
-    feedback.setAttribute('aria-live', 'polite');
-    field.setAttribute('aria-describedby', [field.getAttribute('aria-describedby'), feedback.id].filter(Boolean).join(' '));
-    if (field === consentField) {
-        feedback.classList.add('full');
-        field.closest('.chk').insertAdjacentElement('afterend', feedback);
-        feedback.hidden = true;
-    } else {
-        const box = document.createElement('div');
-        box.className = 'vt-control';
-        field.before(box);
-        box.append(field, feedback);
-    }
-    fieldFeedback.set(field, feedback);
-
     if (rule.success) {
         field.addEventListener('input', event => {
             if (event.isComposing) cancelFieldCheck(field);
