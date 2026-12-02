@@ -9,7 +9,8 @@
     <meta name="description" content="唯謙V-TOWN — 唯謙建設新北旗艦級廠辦。耐震標章、銀級綠建築、銅級智慧建築，1、9樓挑高5.8–6.9米、6個40呎貨櫃卸貨車位、361個汽車位。">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=20261201c">
+    <link rel="preload" as="image" href="images/dji0022.webp" type="image/webp">
+    <link rel="stylesheet" href="style.css?v=20261202b">
 </head>
 
 <body>
@@ -148,10 +149,12 @@
                 <h2>夜間實景</h2>
             </div>
             <div class="gal rv">
-                <img src="images/night13.jpg" alt="夜間廣場">
-                <img src="images/night01.jpg" alt="黃昏屋頂花園">
-                <img src="images/night08.jpg" alt="夜間屋頂花園燈光">
-                <img src="images/night34.jpg" alt="夜間植栽照明">
+                <picture><source srcset="images/night-01.webp" type="image/webp"><img src="images/night-01.jpg" alt="V-TOWN 夜間立面燈光" loading="lazy" decoding="async" width="1200" height="900"></picture>
+                <picture><source srcset="images/night-02.webp" type="image/webp"><img src="images/night-02.jpg" alt="夜間屋頂花園" loading="lazy" decoding="async" width="1200" height="900"></picture>
+                <picture><source srcset="images/night-03.webp" type="image/webp"><img src="images/night-03.jpg" alt="夜間廣場與立面" loading="lazy" decoding="async" width="1200" height="900"></picture>
+                <picture><source srcset="images/night-04.webp" type="image/webp"><img src="images/night-04.jpg" alt="屋頂花園遠眺城市夜景" loading="lazy" decoding="async" width="1200" height="900"></picture>
+                <picture><source srcset="images/night-05.webp" type="image/webp"><img src="images/night-05.jpg" alt="夜間建築外觀" loading="lazy" decoding="async" width="1200" height="900"></picture>
+                <picture><source srcset="images/night-06.webp" type="image/webp"><img src="images/night-06.jpg" alt="夜間大樓入口與燈飾" loading="lazy" decoding="async" width="1200" height="900"></picture>
             </div>
         </div>
     </section>
@@ -222,13 +225,34 @@
     <script src="main.js?v=20261201c"></script>
     <script>
     (() => {
-        const s = document.querySelectorAll(".hero .slide");
-        let i = 0;
-        setInterval(() => {
+        const s = [...document.querySelectorAll(".hero .slide")];
+        if (s.length < 2) return;
+        const webp = document.createElement("canvas").toDataURL("image/webp").startsWith("data:image/webp");
+        const ready = s.map((el, k) => new Promise(r => {
+            const src = el.dataset.src || el.style.backgroundImage.slice(5, -2).replace(/^["']|["']$/g, "");
+            const url = webp ? src.replace(/\.jpg$/, ".webp") : src;
+            const im = new Image();
+            im.decoding = "async";
+            im.onload = () => { (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => { el.style.backgroundImage = "url('" + url + "')"; r(true) }) };
+            im.onerror = () => r(false);
+            im.src = url;
+        }));
+        let i = 0, t = null;
+        const next = async () => {
+            const j = (i + 1) % s.length;
+            await ready[j];
+            s[j].classList.remove("out");
+            s[j].classList.add("on");
+            s[i].classList.add("out");
             s[i].classList.remove("on");
-            i = (i + 1) % s.length;
-            s[i].classList.add("on")
-        }, 5000)
+            const prev = s[i];
+            setTimeout(() => { if (!prev.classList.contains("on")) prev.classList.remove("out") }, 2400);
+            i = j;
+        };
+        const start = () => { if (!t && !matchMedia("(prefers-reduced-motion: reduce)").matches) t = setInterval(next, 6000) };
+        const stop = () => { clearInterval(t); t = null };
+        document.addEventListener("visibilitychange", () => document.hidden ? stop() : start());
+        start();
     })();
     </script>
 </body>
