@@ -29,6 +29,7 @@ const fieldRules = new Map([
     [nameField, { check: () => nameField.value.trim() ? '' : '請輸入預約姓名' }],
     [phoneField, {
         success: '手機格式正確',
+        format: normalizePhone,
         check(submitting) {
             const mobile = phoneField.value.trim();
             if (!mobile) {
@@ -40,10 +41,11 @@ const fieldRules = new Map([
     }],
     [landlineField, {
         success: '市話格式正確',
+        format: normalizePhone,
         check() {
             const landline = landlineField.value.trim();
             return !landline || /^(?:0[2-8][0-9]{7,8}|\+[1-9][0-9]{6,14})$/.test(normalizePhone(landline))
-                ? '' : '市話格式有誤，例如 02-22773277';
+                ? '' : '請輸入含區碼的完整市話，例如 0222773277';
         }
     }],
     [extensionField, {
@@ -145,6 +147,7 @@ function scheduleFieldCheck(field) {
 function validateField(field, submitting = false) {
     const rule = fieldRules.get(field);
     const error = rule.check(submitting);
+    if (!error && rule.format) field.value = rule.format(field.value);
     if (field === captchaField && ((error === CAPTCHA_EXPIRED && Date.now() >= capExpiresAt) ||
         (error === CAPTCHA_INCORRECT && captchaField.value.trim()))) {
         drawCap();

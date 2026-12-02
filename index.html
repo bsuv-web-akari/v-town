@@ -12,28 +12,90 @@
     <link rel="preload" as="image" href="images/dji0022.webp" type="image/webp">
     <link rel="stylesheet" href="style.css?v=20261202d">
     <style>
-        #f .fl, #f .vt-phone-label { display: block; }
-        #f .vt-phone-label { margin: .55rem 0 .3rem; }
-        #f .vt-phone-group { min-width: 0; border: 0; }
-        #f .vt-landline-row { display: flex; align-items: flex-start; gap: .375rem; }
-        #f .vt-landline-row > .vt-control { flex: 1 1 0; min-width: 0; }
-        #f .vt-landline-row > .vt-control:last-child { flex: 0 0 6.25rem; }
-        #f .vt-extension-label { line-height: 3rem; }
-        #f .vt-control { min-width: 0; background: #fff; border: 1px solid #d9d2c5; }
-        #f .cap .vt-control { flex: 1 1 10rem; max-width: 100%; }
-        #f .vt-control > input {
-            width: 100%; min-width: 0; max-width: none; box-sizing: border-box;
-            border: 0; padding: .65rem .5rem; font-size: 1rem;
+        #contact {
+            padding: clamp(2.5rem, 6vw, 3.75rem) 0;
+            scroll-margin-top: 4rem;
         }
+
+        #contact .ct-lead { margin-top: .75rem; line-height: 1.65; }
+
+        #f {
+            --vt-input-height: 44px;
+            --vt-column-gap: 1rem;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: .875rem var(--vt-column-gap);
+            margin-top: 1.5rem;
+        }
+
+        #f .fl, #f .vt-phone-label {
+            display: block;
+            margin: 0 0 .375rem;
+            font-size: .875rem;
+            line-height: 1.45;
+        }
+
+        #f .vt-phone-group {
+            min-width: 0;
+            margin: 0;
+            padding: 0;
+            border: 0;
+        }
+
+        #f .vt-phone-fields, #f .fg2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: .75rem var(--vt-column-gap);
+        }
+
+        #f .vt-landline-row { display: flex; align-items: flex-start; gap: .375rem; }
+        #f .vt-landline-row > .vt-control { flex: 1 1 0; }
+        #f .vt-landline-row > .vt-control:last-child { flex: 0 1 5.25rem; }
+        #f .vt-extension-label { line-height: var(--vt-input-height); }
+        #f .vt-control { min-width: 0; background: #fff; border: 1px solid #d9d2c5; }
+
+        #f .vt-control > input {
+            display: block;
+            box-sizing: border-box;
+            width: 100%;
+            min-width: 0;
+            max-width: none;
+            height: calc(var(--vt-input-height) - 2px);
+            padding: 0 .75rem;
+            border: 0;
+            font-size: 1rem;
+            line-height: 1.4;
+        }
+
         #f .vt-control:focus-within { outline: 2px solid #a88a52; }
         #f .vt-control.vt-invalid { border-color: #a32121; }
         #f .vt-control input::placeholder { color: #a32121; opacity: 1; }
         #f .vt-field-feedback {
-            margin: 0; padding: 0 .5rem; color: #a32121;
+            margin: 0; padding: 0 .75rem; color: #a32121;
             font-size: .875rem; line-height: 1.45; overflow-wrap: break-word;
         }
-        #f .vt-field-feedback:not(:empty) { padding-bottom: .5rem; }
+        #f .vt-field-feedback:not(:empty) { padding-bottom: .375rem; }
         #f .vt-field-feedback.vt-valid { color: #21613b; }
+
+        #f .opts { flex-flow: row wrap; gap: .375rem 1rem; }
+
+        #f textarea {
+            display: block;
+            min-height: 6rem;
+            padding: .625rem .75rem;
+            border: 1px solid #d9d2c5;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        #f .cap { align-items: flex-start; gap: .5rem .625rem; }
+        #f .cap .vt-control { flex: 0 1 8.5rem; max-width: 100%; }
+        #f .cap canvas { flex: 0 0 110px; width: 110px; height: var(--vt-input-height); }
+        #f .cap > span { padding: .75rem 0; line-height: 1.45; }
+
+        @media (max-width: 760px) {
+            #f, #f .vt-phone-fields, #f .fg2 { grid-template-columns: minmax(0, 1fr); }
+            #f .cap > span { flex-basis: 100%; padding: 0; }
+        }
     </style>
 </head>
 
@@ -198,28 +260,37 @@
                     </div>
                 </div>
                 <div class="fg">
-                    <p class="fl">公司名稱</p><input name="company">
+                    <label class="fl" for="vt-company">公司名稱</label>
+                    <div class="vt-control">
+                        <input id="vt-company" name="company">
+                    </div>
                 </div>
                 <fieldset class="fg full vt-phone-group">
                     <legend class="fl">聯絡電話（手機或市話至少填一項）</legend>
-                    <label class="vt-phone-label" for="vt-mobile">手機</label>
-                    <div class="vt-control">
-                        <input id="vt-mobile" name="phone" type="tel" placeholder="例如 0912345678"
-                            autocomplete="tel-national" aria-describedby="vt-feedback-phone">
-                        <p id="vt-feedback-phone" class="vt-field-feedback" aria-live="polite"></p>
-                    </div>
-                    <label class="vt-phone-label" for="vt-landline">市話（含區碼）</label>
-                    <div class="vt-landline-row">
-                        <div class="vt-control">
-                            <input id="vt-landline" name="landline" type="tel" placeholder="例如 02-22773277"
-                                aria-describedby="vt-feedback-landline">
-                            <p id="vt-feedback-landline" class="vt-field-feedback" aria-live="polite"></p>
+                    <div class="vt-phone-fields">
+                        <div>
+                            <label class="vt-phone-label" for="vt-mobile">手機</label>
+                            <div class="vt-control">
+                                <input id="vt-mobile" name="phone" type="tel" inputmode="numeric" placeholder="例如 0912345678"
+                                    autocomplete="tel-national" aria-describedby="vt-feedback-phone">
+                                <p id="vt-feedback-phone" class="vt-field-feedback" aria-live="polite"></p>
+                            </div>
                         </div>
-                        <label class="vt-extension-label" for="vt-extension" aria-hidden="true">#</label>
-                        <div class="vt-control">
-                            <input id="vt-extension" name="extension" type="text" inputmode="numeric"
-                                placeholder="分機" aria-label="分機（選填）" aria-describedby="vt-feedback-extension">
-                            <p id="vt-feedback-extension" class="vt-field-feedback" aria-live="polite"></p>
+                        <div>
+                            <label class="vt-phone-label" for="vt-landline">市話（含區碼）</label>
+                            <div class="vt-landline-row">
+                                <div class="vt-control">
+                                    <input id="vt-landline" name="landline" type="tel" inputmode="numeric" placeholder="例如 0222773277"
+                                        aria-describedby="vt-feedback-landline">
+                                    <p id="vt-feedback-landline" class="vt-field-feedback" aria-live="polite"></p>
+                                </div>
+                                <label class="vt-extension-label" for="vt-extension" aria-hidden="true">#</label>
+                                <div class="vt-control">
+                                    <input id="vt-extension" name="extension" type="text" inputmode="numeric"
+                                        placeholder="分機" aria-label="分機（選填）" aria-describedby="vt-feedback-extension">
+                                    <p id="vt-feedback-extension" class="vt-field-feedback" aria-live="polite"></p>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </fieldset>
@@ -236,13 +307,16 @@
                     <div class="opts"><label><input type="checkbox" name="need" value="租賃"> 租賃</label><label><input type="checkbox" name="need" value="購買"> 購買</label></div>
                 </div>
                 <div class="fg">
-                    <p class="fl">產業類別</p><input name="industry" placeholder="例：電子、物流、研發">
+                    <label class="fl" for="vt-industry">產業類別</label>
+                    <div class="vt-control">
+                        <input id="vt-industry" name="industry" placeholder="例：電子、物流、研發">
+                    </div>
                 </div>
                 <div class="fg">
                     <p class="fl">需要多少坪數？</p>
                     <div class="opts"><label><input type="radio" name="size" value="500坪以下"> 500坪以下</label><label><input type="radio" name="size" value="500~3000坪"> 500~3000坪</label><label><input type="radio" name="size" value="3000坪以上"> 3000坪以上</label></div>
                 </div>
-                <div class="fg2">
+                <div class="fg2 full">
                     <div class="fg">
                         <p class="fl">汽車停車格需求</p>
                         <div class="opts"><label><input type="radio" name="car" value="10格以下"> 10格以下</label><label><input type="radio" name="car" value="10~30格"> 10~30格</label><label><input type="radio" name="car" value="30格以上"> 30格以上</label></div>
@@ -253,7 +327,8 @@
                     </div>
                 </div>
                 <div class="fg full">
-                    <p class="fl">其他特殊需求</p><textarea name="msg" rows="4"></textarea>
+                    <label class="fl" for="vt-notes">其他特殊需求</label>
+                    <textarea id="vt-notes" name="msg" rows="3"></textarea>
                 </div>
                 <div class="cap full">
                     <div class="vt-control">
@@ -288,7 +363,7 @@
         </div>
         <p class="copy"><span>© V-Chance Construction Co.</span> <span>All Rights Reserved.</span></p>
     </footer>
-    <script src="main.js?v=20261202e"></script>
+    <script src="main.js?v=20261202g"></script>
     <script>
     (() => {
         const s = [...document.querySelectorAll(".hero .slide")];
