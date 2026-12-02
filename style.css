@@ -1189,3 +1189,12 @@ img,iframe,canvas,video{max-width:100%}
   .vtown-footer-map{height:240px}
   #location .map{margin-top:24px}
 }
+
+/* hero text legibility (2026-12-02) */
+.hero:after{z-index:1;background:radial-gradient(ellipse at center,rgba(0,0,0,.55) 0%,rgba(0,0,0,.35) 60%,rgba(0,0,0,.45) 100%)}
+.hero-txt{z-index:2}
+.hero-txt h1,.hero-txt .sub,.hero-txt .tags,.hero-txt .en{text-shadow:0 2px 6px rgba(0,0,0,.75),0 0 24px rgba(0,0,0,.5)}
+.hero-txt .en{color:#e8d3a8;opacity:1;font-weight:600}
+.hero .sub{font-weight:600}
+.hero .tags{opacity:1;font-weight:500}
+.hero .scroll{z-index:2}
