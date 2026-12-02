@@ -13,6 +13,16 @@ const capC = document.getElementById('capC');
 const submitButton = contactForm.querySelector('button[type="submit"], button:not([type])');
 const statusMessage = contactForm.querySelector('.ok');
 
+if (!contactForm.elements.namedItem('_honey')) {
+    const honeypotField = document.createElement('input');
+    honeypotField.type = 'text';
+    honeypotField.name = '_honey';
+    honeypotField.autocomplete = 'off';
+    honeypotField.tabIndex = -1;
+    honeypotField.style.display = 'none';
+    contactForm.append(honeypotField);
+}
+
 phoneField.addEventListener('invalid', () => {
     if (phoneField.validity.valueMissing) {
         phoneField.setCustomValidity('請輸入聯絡電話。');
@@ -115,7 +125,7 @@ contactForm.onsubmit = async event => {
         if (name === '_cap') continue;
         values[name] = values[name] ? `${values[name]}、${value}` : value;
     }
-    const payload = {};
+    const payload = { _honey: values._honey || '' };
     for (const [name, label] of Object.entries(labels)) {
         payload[label] = values[name] || '（未填）';
     }
@@ -123,7 +133,7 @@ contactForm.onsubmit = async event => {
     payload._subject = `V-TOWN 預約賞廠：${values.company || values.name || ''}`;
     payload._template = 'table';
     payload._captcha = 'false';
-    payload._cc = 'info@bs-ic.com.tw';
+    payload._cc = 'bsuv523akari@gmail.com';
 
     try {
         const response = await fetch('https://formsubmit.co/ajax/info@bs-ic.com.tw', {
