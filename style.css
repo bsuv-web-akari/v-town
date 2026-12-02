@@ -662,7 +662,15 @@ footer .ft.has-map a {
 }
 
 #night .gal {
-    grid-template-columns: repeat(2, 1fr)
+    grid-template-columns: repeat(3, 1fr)
+}
+
+.gal picture img {
+    height: auto
+}
+
+.gal picture {
+    display: block
 }
 
 @media(max-width:860px) {
@@ -685,30 +693,48 @@ footer .ft.has-map a {
 
 .hero .slide {
     opacity: 0;
-    transition: opacity 1.5s ease;
+    transform: translate3d(0, 0, 0) scale(1);
+    will-change: opacity, transform;
+    backface-visibility: hidden;
+    transition: opacity 2.2s cubic-bezier(.45, 0, .25, 1);
     animation: none
+}
+
+/* incoming slide fades in while its zoom starts; outgoing keeps zooming (no snap back) */
+.hero .slide.on,
+.hero .slide.out {
+    animation: kb 9s linear forwards
 }
 
 .hero .slide.on {
     opacity: 1;
-    animation: kb 6.5s ease-out forwards
+    z-index: 1
+}
+
+.hero .slide.out {
+    opacity: 0;
+    z-index: 0
 }
 
 @keyframes kb {
     from {
-        transform: scale(1)
+        transform: translate3d(0, 0, 0) scale(1)
     }
 
     to {
-        transform: scale(1.12)
+        transform: translate3d(0, 0, 0) scale(1.1)
     }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero .slide.on, .hero .slide.out { animation: none }
 }
 
 .band {
     position: relative;
     height: 70vh;
     min-height: 380px;
-    background: center/cover fixed;
+    background: center/cover;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -860,6 +886,23 @@ footer .ft.has-map a {
 body {
     overflow-x: hidden
 }
+
+.gal.rv>picture {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity .7s ease, transform .9s cubic-bezier(.34, 1.56, .64, 1)
+}
+
+.gal.rv.in>picture {
+    opacity: 1;
+    transform: none
+}
+
+.gal.rv.in>picture:nth-child(2) { transition-delay: .15s }
+.gal.rv.in>picture:nth-child(3) { transition-delay: .3s }
+.gal.rv.in>picture:nth-child(4) { transition-delay: .45s }
+.gal.rv.in>picture:nth-child(5) { transition-delay: .6s }
+.gal.rv.in>picture:nth-child(6) { transition-delay: .75s }
 
 /* spec table (2 columns) */
 .proj2 {
@@ -1099,4 +1142,50 @@ body {
 
 .ct-btns .btn {
     display: inline-block
+}
+
+/* ===== mobile optimisation (2026-12) ===== */
+html,body{max-width:100%;overflow-x:hidden}
+img,iframe,canvas,video{max-width:100%}
+@media(max-width:860px){
+  .wrap.two>.rv:nth-child(odd){transform:translateX(-24px)}
+  .wrap.two>.rv:nth-child(even){transform:translateX(24px)}
+  .rv.center,.proj.rv,.cards.rv,.gal.rv{transform:translateY(40px)}
+  .wrap.two>.rv.in,.rv.center.in,.proj.rv.in,.proj2.rv.in,.cards.rv.in,.gal.rv.in{transform:none}
+  #about .wrap.two{grid-template-columns:1fr}
+  #night .gal{grid-template-columns:1fr 1fr}
+  .vtown-footer-map{width:100%;height:280px}
+}
+@media(max-width:600px){
+  #hd{padding:14px 18px}
+  #hd.on{padding:10px 18px}
+  .logo img{height:28px}
+  .hero{height:100svh;min-height:520px}
+  .hero-txt{padding:0 20px}
+  .hero h1{font-size:clamp(1.7rem,8.5vw,2.4rem);letter-spacing:.12em}
+  .hero .sub{font-size:.95rem;letter-spacing:.15em}
+  .hero .tags{font-size:.78rem;letter-spacing:.12em;line-height:1.9}
+  .sec{padding:64px 0}
+  .wrap{width:calc(100% - 40px)}
+  .gal{gap:8px;margin-top:28px}
+  .gal,#night .gal{grid-template-columns:1fr 1fr}
+  .cards{gap:28px}
+  .band{height:46vh;min-height:300px}
+  .band h2{letter-spacing:.1em}
+  .band p{letter-spacing:.15em}
+  .proj2{margin:30px auto 40px}
+  .proj2>img{height:200px;margin-bottom:24px}
+  .proj2 h3{font-size:20px;padding:10px 18px}
+  .spec2>div{gap:14px;padding:14px 4px}
+  .spec2 span{flex:0 0 78px;font-size:14px}
+  .spec2 b{font-size:14px;min-width:0;overflow-wrap:anywhere}
+  .ct-form{grid-template-columns:1fr;gap:16px;margin-top:32px}
+  .ct-form .fg2{grid-template-columns:1fr;gap:16px}
+  .cap{gap:10px}
+  .cap input{max-width:none;flex:1 1 140px;min-width:0}
+  .ct-btns{flex-direction:column-reverse}
+  .ct-btns .btn{width:100%;min-width:0}
+  .ft{gap:24px}
+  .vtown-footer-map{height:240px}
+  #location .map{margin-top:24px}
 }
