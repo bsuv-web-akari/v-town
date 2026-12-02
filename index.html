@@ -94,7 +94,20 @@
             <div class="proj2 rv">
                 <img src="images/dji0014.jpg" alt="V-TOWN 外觀">
                 <h3>產品規格</h3>
-                <div class="spec2"><div><span>基地面積</span><b>約 2,251 坪</b></div><div><span>全棟面積</span><b>約 12,896 坪</b></div><div><span>樓層規劃</span><b>地上 9 層／地下 3 層</b></div><div><span>棟別</span><b>A、B 棟廠辦／C 棟管委會</b></div><div><span>樓高</span><b>2–8F 3.6–4.5 米｜1、9F 5.8–6.9 米</b></div><div><span>載重</span><b>最高 2,000 公斤／㎡</b></div><div><span>卸貨車位</span><b>6 個 40 呎貨櫃</b></div><div><span>電梯</span><b>客梯 4 部／3 噸貨梯 4 部</b></div><div><span>汽車位</span><b>361 輛</b></div><div><span>機車／自行車</span><b>113 輛／30 輛</b></div><div><span>建設公司</span><b>唯謙建設股份有限公司</b></div><div><span>建築設計</span><b>陳章安聯合建築師事務所</b></div></div>
+                <div class="spec2">
+                    <div><span>基地面積</span><b>約 2,251 坪</b></div>
+                    <div><span>全棟面積</span><b>約 12,896 坪</b></div>
+                    <div><span>樓層規劃</span><b>地上 9 層／地下 3 層</b></div>
+                    <div><span>棟別</span><b>A、B 棟廠辦／C 棟管委會</b></div>
+                    <div><span>樓高</span><b>2–8F 3.6–4.5 米｜1、9F 5.8–6.9 米</b></div>
+                    <div><span>載重</span><b>最高 2,000 公斤／㎡</b></div>
+                    <div><span>卸貨車位</span><b>6 個 40 呎貨櫃</b></div>
+                    <div><span>電梯</span><b>客梯 4 部／3 噸貨梯 4 部</b></div>
+                    <div><span>汽車位</span><b>361 輛</b></div>
+                    <div><span>機車／自行車</span><b>113 輛／30 輛</b></div>
+                    <div><span>建設公司</span><b>唯謙建設股份有限公司</b></div>
+                    <div><span>建築設計</span><b>陳章安聯合建築師事務所</b></div>
+                </div>
             </div>
             <div class="cards rv">
                 <div><img src="images/dji0023.jpg" alt="V-TOWN 空拍">
@@ -150,17 +163,44 @@
                 <p class="ct-lead">感謝您對唯謙 V-TOWN 的關注。企業租售、預約參觀廠辦，請填妥下列資料，專人將儘快與您聯繫。</p>
             </div>
             <form class="rv ct-form" id="f">
-                <div class="fg"><p class="fl">預約姓名 *</p><input name="name" required></div>
-                <div class="fg"><p class="fl">公司名稱</p><input name="company"></div>
-                <div class="fg"><p class="fl">聯絡電話 *</p><input name="phone" type="tel" required></div>
-                <div class="fg"><p class="fl">Email</p><input name="email" type="email"></div>
-                <div class="fg"><p class="fl">貴司是要租賃／購買？</p><div class="opts"><label><input type="checkbox" name="need" value="租賃"> 租賃</label><label><input type="checkbox" name="need" value="購買"> 購買</label></div></div>
-                <div class="fg"><p class="fl">產業類別</p><input name="industry" placeholder="例：電子、物流、研發"></div>
-                <div class="fg"><p class="fl">需要多少坪數？</p><div class="opts"><label><input type="radio" name="size" value="500坪以下"> 500坪以下</label><label><input type="radio" name="size" value="500~3000坪"> 500~3000坪</label><label><input type="radio" name="size" value="3000坪以上"> 3000坪以上</label></div></div>
-                <div class="fg2"><div class="fg"><p class="fl">汽車停車格需求</p><div class="opts"><label><input type="radio" name="car" value="10格以下"> 10格以下</label><label><input type="radio" name="car" value="10~30格"> 10~30格</label><label><input type="radio" name="car" value="30格以上"> 30格以上</label></div></div><div class="fg"><p class="fl">機車停車格需求</p><div class="opts"><label><input type="radio" name="moto" value="10格以下"> 10格以下</label><label><input type="radio" name="moto" value="10~30格"> 10~30格</label><label><input type="radio" name="moto" value="30格以上"> 30格以上</label></div></div></div>
-                <div class="fg full"><p class="fl">其他特殊需求</p><textarea name="msg" rows="4"></textarea></div>
+                <div class="fg">
+                    <p class="fl">預約姓名 *</p><input name="name" required>
+                </div>
+                <div class="fg">
+                    <p class="fl">公司名稱</p><input name="company">
+                </div>
+                <div class="fg">
+                    <p class="fl">聯絡電話 *</p><input name="phone" type="tel" required>
+                </div>
+                <div class="fg">
+                    <p class="fl">Email</p><input name="email" type="email">
+                </div>
+                <div class="fg">
+                    <p class="fl">貴司是要租賃／購買？</p>
+                    <div class="opts"><label><input type="checkbox" name="need" value="租賃"> 租賃</label><label><input type="checkbox" name="need" value="購買"> 購買</label></div>
+                </div>
+                <div class="fg">
+                    <p class="fl">產業類別</p><input name="industry" placeholder="例：電子、物流、研發">
+                </div>
+                <div class="fg">
+                    <p class="fl">需要多少坪數？</p>
+                    <div class="opts"><label><input type="radio" name="size" value="500坪以下"> 500坪以下</label><label><input type="radio" name="size" value="500~3000坪"> 500~3000坪</label><label><input type="radio" name="size" value="3000坪以上"> 3000坪以上</label></div>
+                </div>
+                <div class="fg2">
+                    <div class="fg">
+                        <p class="fl">汽車停車格需求</p>
+                        <div class="opts"><label><input type="radio" name="car" value="10格以下"> 10格以下</label><label><input type="radio" name="car" value="10~30格"> 10~30格</label><label><input type="radio" name="car" value="30格以上"> 30格以上</label></div>
+                    </div>
+                    <div class="fg">
+                        <p class="fl">機車停車格需求</p>
+                        <div class="opts"><label><input type="radio" name="moto" value="10格以下"> 10格以下</label><label><input type="radio" name="moto" value="10~30格"> 10~30格</label><label><input type="radio" name="moto" value="30格以上"> 30格以上</label></div>
+                    </div>
+                </div>
+                <div class="fg full">
+                    <p class="fl">其他特殊需求</p><textarea name="msg" rows="4"></textarea>
+                </div>
                 <div class="cap full"><input name="_cap" id="capIn" placeholder="驗證碼 *" required autocomplete="off" inputmode="numeric"><canvas id="capC" width="120" height="48" title="看不清楚？點一下換一組"></canvas><span>※請輸入右側數字，點圖可更換</span></div>
-                <p class="pv full">你所登錄的個人資料將做為以下用途：<br>(一)本網站所載之相關事項通知　(二)客戶管理與服務<br>(三)本公司行銷業務之推廣　本案實際內容以現場公布為準</p>
+                <p class="pv full">你所登錄的個人資料將做為以下用途：<br>(一)本網站所載之相關事項通知　(二)客戶管理與服務　(三)本公司行銷業務之推廣　本案實際內容以現場公布為準</p>
                 <label class="chk full"><input type="checkbox" required> 我同意個人資料使用</label>
                 <div class="ct-btns full"><button type="reset" class="btn ghost">重填</button><button class="btn">確定送出</button></div>
                 <p class="ok full" hidden>感謝您的留言。</p>
