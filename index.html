@@ -53,7 +53,7 @@
         #f .vt-extension-label { line-height: var(--vt-input-height); }
         #f .vt-control { min-width: 0; background: #fff; border: 1px solid #d9d2c5; }
 
-        #f .vt-control > input {
+        #f .vt-control > input, #f .vt-control > select {
             display: block;
             box-sizing: border-box;
             width: 100%;
@@ -76,6 +76,7 @@
         #f .vt-field-feedback:not(:empty) { padding-bottom: .375rem; }
         #f .vt-field-feedback.vt-valid { color: #21613b; }
 
+        #f .vt-other-industry { margin-top: .5rem; }
         #f .opts { flex-flow: row wrap; gap: .375rem 1rem; }
 
         #f textarea {
@@ -303,9 +304,30 @@
                     </div>
                 </div>
                 <div class="fg">
-                    <label class="fl" for="vt-industry">產業類別</label>
+                    <label class="fl" for="vt-industry">產業類別 *</label>
                     <div class="vt-control">
-                        <input id="vt-industry" name="industry" placeholder="例：電子、物流、研發">
+                        <select id="vt-industry" name="industry" required aria-describedby="vt-feedback-industry">
+                            <option value="">請選擇產業類別</option>
+                            <option value="半導體">半導體</option>
+                            <option value="電子零組件">電子零組件</option>
+                            <option value="紡織業">紡織業</option>
+                            <option value="食品業">食品業</option>
+                            <option value="研發類型">研發類型</option>
+                            <option value="物流">物流</option>
+                            <option value="倉儲">倉儲</option>
+                            <option value="重金屬工業">重金屬工業</option>
+                            <option value="軟體工程">軟體工程</option>
+                            <option value="其他產業">其他產業</option>                            
+                            <option value="暫不提供">暫不提供</option>
+                        </select>
+                        <p id="vt-feedback-industry" class="vt-field-feedback" aria-live="polite"></p>
+                    </div>
+                    <div id="vt-industry-detail-group" class="vt-other-industry" hidden>
+                        <div class="vt-control">
+                            <input id="vt-industry-detail" name="industry_detail" placeholder="請輸入產業類別"
+                                aria-describedby="vt-feedback-industry-detail" disabled>
+                            <p id="vt-feedback-industry-detail" class="vt-field-feedback" aria-live="polite"></p>
+                        </div>
                     </div>
                 </div>
                 <div class="fg">
@@ -314,8 +336,13 @@
                 </div>
                 
                 <div class="fg">
-                    <p class="fl">需要多少坪數？</p>
-                    <div class="opts"><label><input type="radio" name="size" value="500坪以下"> 500坪以下</label><label><input type="radio" name="size" value="500~3000坪"> 500~3000坪</label><label><input type="radio" name="size" value="3000坪以上"> 3000坪以上</label></div>
+                    <p id="vt-size-label" class="fl">需要多少坪數？ *</p>
+                    <div class="opts" role="group" aria-labelledby="vt-size-label">
+                        <label><input type="radio" name="size" value="500坪以下" required aria-describedby="vt-feedback-size"> 500坪以下</label>
+                        <label><input type="radio" name="size" value="500~3000坪" required aria-describedby="vt-feedback-size"> 500~3000坪</label>
+                        <label><input type="radio" name="size" value="3000坪以上" required aria-describedby="vt-feedback-size"> 3000坪以上</label>
+                    </div>
+                    <p id="vt-feedback-size" class="vt-field-feedback" aria-live="polite"></p>
                 </div>
                 <div class="fg2 full">
                     <div class="fg">
@@ -345,7 +372,7 @@
                 <p id="vt-feedback-consent" class="vt-field-feedback full" aria-live="polite" hidden></p>
                 <input type="text" name="_honey" autocomplete="off" tabindex="-1" style="display:none">
                 <div class="ct-btns full"><button type="reset" class="btn ghost">重填</button><button type="submit" class="btn">確定送出</button></div>
-                <p class="ok full" role="status" hidden>感謝您的留言。</p>
+                <p class="ok full" role="status" hidden>感謝您的預約，專人將儘快與您聯繫。</p>
             </form>
         </div>
     </section>
@@ -364,7 +391,7 @@
         </div>
         <p class="copy"><span>© V-Chance Construction Co.</span> <span>All Rights Reserved.</span></p>
     </footer>
-    <script src="main.js?v=20261202g"></script>
+    <script src="main.js?v=20261202j"></script>
     <script>
     (() => {
         const s = [...document.querySelectorAll(".hero .slide")];

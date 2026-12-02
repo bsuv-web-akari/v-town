@@ -16,6 +16,13 @@ const consentField = contactForm.querySelector('.chk input[required]');
 const capC = document.getElementById('capC');
 const submitButton = contactForm.querySelector('button[type="submit"]');
 const statusMessage = contactForm.querySelector('.ok');
+const industryField = contactForm.elements.namedItem('industry');
+const industryFeedback = document.getElementById('vt-feedback-industry');
+const industryDetailField = contactForm.elements.namedItem('industry_detail');
+const industryDetailFeedback = document.getElementById('vt-feedback-industry-detail');
+const sizeFields = Array.from(contactForm.querySelectorAll('input[name="size"]'));
+const sizeField = sizeFields[0];
+const sizeFeedback = document.getElementById('vt-feedback-size');
 
 const CAPTCHA_TTL_MS = 3 * 60 * 1000;
 const CAPTCHA_EXPIRED = '驗證碼已過期，請輸入新的一組';
@@ -61,6 +68,16 @@ const fieldRules = new Map([
         success: 'Email 格式正確',
         check: () => emailField.validity.typeMismatch ? 'Email 格式有誤，例如 name@example.com' : ''
     }],
+    ...(industryField && industryFeedback ? [[industryField, {
+        check: () => industryField.value ? '' : '請選擇產業類別'
+    }]] : []),
+    ...(industryDetailField && industryDetailFeedback ? [[industryDetailField, {
+        check: () => industryField.value === '其他' && !industryDetailField.value.trim()
+            ? '請輸入其他產業類別' : ''
+    }]] : []),
+    ...(sizeField && sizeFeedback ? [[sizeField, {
+        check: () => sizeFields.some(option => option.checked) ? '' : '請選擇需求坪數'
+    }]] : []),
     [captchaField, { success: '驗證碼正確', check: checkCaptcha }],
     [consentField, { check: () => consentField.checked ? '' : '請勾選同意個人資料使用' }]
 ]);
@@ -71,9 +88,27 @@ const fieldFeedback = new Map([
     [landlineField, document.getElementById('vt-feedback-landline')],
     [extensionField, document.getElementById('vt-feedback-extension')],
     [emailField, document.getElementById('vt-feedback-email')],
+    ...(industryField && industryFeedback ? [[industryField, industryFeedback]] : []),
+    ...(sizeField && sizeFeedback ? [[sizeField, sizeFeedback]] : []),
     [captchaField, document.getElementById('vt-feedback-captcha')],
     [consentField, document.getElementById('vt-feedback-consent')]
 ]);
+
+if (industryDetailField) {
+    if (industryDetailFeedback) fieldFeedback.set(industryDetailField, industryDetailFeedback);
+    const detailGroup = document.getElementById('vt-industry-detail-group');
+    const updateIndustryDetail = () => {
+        const showDetail = industryField.value === '其他';
+        detailGroup.hidden = !showDetail;
+        industryDetailField.disabled = !showDetail;
+        industryDetailField.required = showDetail;
+        if (!showDetail && industryDetailFeedback) showFieldFeedback(industryDetailField, '');
+    };
+    industryField.addEventListener('change', updateIndustryDetail);
+    contactForm.addEventListener('reset', () => setTimeout(updateIndustryDetail, 0));
+    updateIndustryDetail();
+}
+
 const pendingFieldChecks = new Map();
 for (const [field, rule] of fieldRules) {
     if (rule.success) {
@@ -87,7 +122,10 @@ for (const [field, rule] of fieldRules) {
             if (field.value.trim()) validateField(field);
         });
     } else {
-        field.addEventListener(field === consentField ? 'change' : 'input', () => showFieldFeedback(field, ''));
+        const eventName = field === consentField || field === industryField || field === sizeField ? 'change' : 'input';
+        for (const input of field === sizeField ? sizeFields : [field]) {
+            input.addEventListener(eventName, () => showFieldFeedback(field, ''));
+        }
     }
 }
 landlineField.addEventListener('input', () => {
@@ -250,6 +288,8 @@ contactForm.onsubmit = async event => {
         if (name === '_cap') continue;
         values[name] = values[name] ? `${values[name]}、${value}` : value;
     }
+    const industryDetail = values.industry_detail?.trim();
+    if (values.industry === '其他' && industryDetail) values.industry = industryDetail;
     const landlineWithExtension = extension ? landline + ' #' + extension : landline;
     values.phone = [mobile, landlineWithExtension].filter(Boolean).join('、');
     const payload = { _honey: values._honey || '' };
